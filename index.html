@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ソラスタジオ｜SNS運用代行・動画編集</title>
+<meta name="description" content="ソラスタジオは、SNS運用代行（X・Instagram・店舗様向け公式LINE）と動画編集（YouTube・TikTok）で、個人事業主・企業の売上アップを後押しするクリエイティブスタジオです。">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#1a1d38;        /* 夜明け前の藍 = 本文 */
+  --indigo:#343a6e;     /* 中空の藍 */
+  --dusk:#6b5386;       /* 夜と朝の境目 */
+  --coral:#e2856b;      /* 夜明けの珊瑚色 = アクセント */
+  --coral-deep:#cf6d55;
+  --gold:#f0c37e;       /* 昇る陽の金 */
+  --cream:#fbf6ee;      /* 地平線の淡い光 = 背景 */
+  --mist:#f2ebdf;       /* パネル */
+  --line:#e5dccd;
+  --white:#ffffff;
+
+  --font-display:"Shippori Mincho", serif;
+  --font-body:"Zen Kaku Gothic New", sans-serif;
+
+  --wrap:1160px;
+  --gutter:clamp(20px,5vw,64px);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.85;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.jp{word-break:keep-all; overflow-wrap:anywhere; line-break:strict}
+.nowrap{white-space:nowrap}
+img,svg{display:block; max-width:100%}
+a{color:inherit; text-decoration:none}
+
+.wrap{max-width:var(--wrap); margin:0 auto; padding-inline:var(--gutter)}
+
+/* ===== eyebrow / headings ===== */
+.eyebrow{
+  font-size:.72rem; letter-spacing:.32em; text-transform:uppercase;
+  font-weight:700; color:var(--coral-deep);
+  display:flex; align-items:center; gap:.9em;
+}
+.eyebrow::before{content:""; width:34px; height:1px; background:var(--coral)}
+.section-title{
+  font-family:var(--font-display); font-weight:700;
+  font-size:clamp(1.8rem,4.4vw,2.9rem);
+  line-height:1.35; letter-spacing:.02em; margin-top:1.1rem;
+}
+.section-lead{
+  margin-top:1.3rem; max-width:60em; color:#4a4d66;
+  font-size:1.02rem;
+}
+
+/* ===== header ===== */
+header{
+  position:fixed; inset:0 0 auto 0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:20px var(--gutter);
+  transition:background .4s ease, padding .4s ease, box-shadow .4s ease, color .4s ease;
+  color:var(--cream);
+}
+header.scrolled{
+  background:rgba(251,246,238,.9);
+  backdrop-filter:blur(12px);
+  color:var(--ink);
+  padding:14px var(--gutter);
+  box-shadow:0 1px 0 var(--line);
+}
+.brand{display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.04em}
+.brand .mark{width:30px; height:30px}
+.brand .name{font-family:var(--font-display); font-size:1.18rem}
+nav.desk{display:flex; gap:34px; align-items:center}
+nav.desk a{font-size:.9rem; font-weight:500; letter-spacing:.05em; position:relative; opacity:.92}
+nav.desk a::after{
+  content:""; position:absolute; left:0; bottom:-6px; height:1.5px; width:0;
+  background:currentColor; transition:width .3s ease;
+}
+nav.desk a:hover{opacity:1}
+nav.desk a:hover::after{width:100%}
+nav.desk a .en{font-size:.62rem; letter-spacing:.18em; display:block; opacity:.6; margin-top:1px}
+
+.menu-btn{display:none; background:none; border:0; color:inherit; cursor:pointer; width:30px; height:24px; position:relative}
+.menu-btn span{position:absolute; left:0; height:2px; width:100%; background:currentColor; transition:.35s ease}
+.menu-btn span:nth-child(1){top:2px}
+.menu-btn span:nth-child(2){top:11px}
+.menu-btn span:nth-child(3){top:20px}
+body.nav-open .menu-btn span:nth-child(1){top:11px; transform:rotate(45deg)}
+body.nav-open .menu-btn span:nth-child(2){opacity:0}
+body.nav-open .menu-btn span:nth-child(3){top:11px; transform:rotate(-45deg)}
+
+.mobile-menu{
+  position:fixed; inset:0; z-index:45;
+  background:linear-gradient(160deg,#1a1d38,#3a3a72 55%,#8a5f7e);
+  color:var(--cream);
+  display:flex; flex-direction:column; justify-content:center; gap:6px;
+  padding:var(--gutter);
+  transform:translateY(-100%); transition:transform .5s cubic-bezier(.7,0,.2,1);
+}
+body.nav-open .mobile-menu{transform:translateY(0)}
+.mobile-menu a{font-family:var(--font-display); font-size:2rem; padding:.4em 0; border-bottom:1px solid rgba(255,255,255,.14)}
+.mobile-menu a .en{display:block; font-family:var(--font-body); font-size:.7rem; letter-spacing:.24em; opacity:.55; margin-top:2px}
+
+/* ===== hero ===== */
+.hero{
+  position:relative; min-height:100svh; display:flex; align-items:center;
+  background:linear-gradient(178deg,
+    #171a33 0%, #232653 24%, #45426f 44%,
+    #7b5480 62%, #c07072 78%, #e2856b 90%, #f0c37e 100%);
+  overflow:hidden; color:var(--cream);
+}
+.hero .sky{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.hero-inner{position:relative; z-index:3; width:100%; padding-block:120px}
+.hero .eyebrow{color:#f4d6a0}
+.hero .eyebrow::before{background:#f0c37e}
+.hero h1{
+  font-family:var(--font-display); font-weight:700;
+  font-size:clamp(2.4rem,7vw,4.9rem); line-height:1.28; letter-spacing:.03em;
+  margin-top:1.4rem; text-shadow:0 2px 30px rgba(20,20,45,.35);
+}
+.hero h1 .accent{color:var(--gold)}
+.hero p.sub{
+  margin-top:1.8rem; max-width:34em; font-size:clamp(1rem,2.3vw,1.15rem);
+  color:rgba(251,246,238,.9); font-weight:400;
+}
+.scroll-cue{
+  position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+  z-index:3; display:flex; flex-direction:column; align-items:center; gap:8px;
+  font-size:.62rem; letter-spacing:.28em; text-transform:uppercase; color:rgba(251,246,238,.7);
+}
+.scroll-cue .rail{width:1px; height:46px; background:linear-gradient(rgba(251,246,238,.7),transparent); position:relative; overflow:hidden}
+.scroll-cue .rail::after{content:""; position:absolute; top:-40%; left:0; width:100%; height:40%; background:var(--gold); animation:drop 2.4s ease-in-out infinite}
+@keyframes drop{0%{top:-40%}60%,100%{top:120%}}
+
+/* floating cloud particles */
+.particle{position:absolute; border-radius:50%; background:rgba(255,255,255,.5); filter:blur(.5px); animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-12vw)}to{transform:translateX(112vw)}}
+
+/* ===== section shell ===== */
+section{position:relative}
+.block{padding-block:clamp(80px,11vw,140px)}
+.divider-arc{display:block; width:100%; height:70px; color:var(--coral)}
+.divider-arc path{stroke:currentColor; stroke-width:1.4; fill:none; opacity:.5}
+
+/* ===== services ===== */
+.service{
+  display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,6vw,80px); align-items:center;
+  padding-block:clamp(48px,7vw,84px);
+}
+.service+.service{border-top:1px solid var(--line)}
+.service.flip .art{order:2}
+.service .art{
+  border-radius:22px; overflow:hidden; aspect-ratio:4/3;
+  box-shadow:0 26px 60px -30px rgba(26,29,56,.5);
+  background:var(--ink);
+}
+.service .art svg{width:100%; height:100%}
+.svc-no{font-family:var(--font-display); font-size:1rem; color:var(--coral-deep); letter-spacing:.1em}
+.service h3{
+  font-family:var(--font-display); font-weight:700;
+  font-size:clamp(1.5rem,3.6vw,2.2rem); margin:.5rem 0 1.1rem; line-height:1.4;
+}
+.service p{color:#4a4d66; font-size:1.02rem}
+.tags{display:flex; flex-wrap:wrap; gap:9px; margin-top:1.6rem}
+.tags span{
+  font-size:.78rem; font-weight:500; letter-spacing:.04em;
+  padding:.5em 1em; border-radius:999px; background:var(--mist); color:var(--indigo);
+  border:1px solid var(--line);
+}
+
+/* ===== strengths ===== */
+.strength-wrap{background:var(--white); border-block:1px solid var(--line)}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(24px,4vw,44px); margin-top:clamp(40px,6vw,64px)}
+.card{padding:8px 4px}
+.card .ico{width:52px; height:52px; margin-bottom:22px; color:var(--coral-deep)}
+.card h4{font-family:var(--font-display); font-weight:700; font-size:1.28rem; margin-bottom:.7rem; line-height:1.5}
+.card p{color:#5a5d74; font-size:.97rem}
+
+/* ===== flow ===== */
+.flow-list{margin-top:clamp(44px,6vw,64px); display:grid; gap:0}
+.flow-item{
+  display:grid; grid-template-columns:auto 1fr; gap:clamp(20px,4vw,44px);
+  padding:30px 0; align-items:start; position:relative;
+}
+.flow-item+.flow-item{border-top:1px solid var(--line)}
+.flow-no{
+  font-family:var(--font-display); font-weight:700; font-size:clamp(2rem,5vw,3rem);
+  line-height:1; color:transparent; -webkit-text-stroke:1.3px var(--coral);
+  min-width:2.4ch;
+}
+.flow-body h4{font-family:var(--font-display); font-weight:700; font-size:1.3rem; margin-bottom:.5rem}
+.flow-body p{color:#5a5d74; font-size:.98rem; max-width:40em}
+
+/* ===== about ===== */
+.about-wrap{
+  background:linear-gradient(160deg,#1a1d38,#33356b 60%,#6b5386);
+  color:var(--cream); position:relative; overflow:hidden;
+}
+.about-grid{display:grid; grid-template-columns:1.2fr .9fr; gap:clamp(40px,7vw,90px); align-items:center; position:relative; z-index:2}
+.about-wrap .eyebrow{color:#f4d6a0}
+.about-wrap .eyebrow::before{background:var(--gold)}
+.about-wrap h2{font-family:var(--font-display); font-weight:700; font-size:clamp(1.8rem,4.4vw,2.9rem); line-height:1.4; margin-top:1.1rem}
+.about-wrap p.story{margin-top:1.5rem; color:rgba(251,246,238,.86); max-width:34em; font-size:1.02rem}
+.info-card{
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16);
+  border-radius:18px; padding:clamp(26px,4vw,38px); backdrop-filter:blur(6px);
+}
+.info-card dl{display:grid; grid-template-columns:auto 1fr; gap:16px 22px; align-items:baseline}
+.info-card dt{font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:#f4d6a0; font-weight:700; white-space:nowrap}
+.info-card dd{font-size:1.02rem; color:var(--cream)}
+.info-card dd .en{display:block; font-size:.72rem; letter-spacing:.12em; opacity:.55; margin-top:2px}
+.about-sun{position:absolute; right:-8%; top:-20%; width:min(60vw,560px); opacity:.5; z-index:1; pointer-events:none}
+
+/* ===== footer ===== */
+footer{background:var(--ink); color:rgba(251,246,238,.72); padding-block:clamp(48px,7vw,72px)}
+.foot-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:32px; align-items:flex-start}
+.foot-brand{display:flex; align-items:center; gap:12px; color:var(--cream)}
+.foot-brand .name{font-family:var(--font-display); font-size:1.3rem; font-weight:700}
+.foot-brand .mark{width:34px; height:34px}
+.foot-meta{font-size:.9rem; line-height:2}
+.foot-meta strong{color:var(--cream); font-weight:500}
+.foot-nav{display:flex; flex-direction:column; gap:10px; font-size:.9rem}
+.foot-nav a{opacity:.8}
+.foot-nav a:hover{opacity:1; color:var(--gold)}
+.foot-bottom{margin-top:44px; padding-top:24px; border-top:1px solid rgba(255,255,255,.12); font-size:.78rem; letter-spacing:.05em; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px}
+
+/* ===== reveal animation ===== */
+.reveal{opacity:0; transform:translateY(28px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1; transform:none}
+
+/* ===== responsive ===== */
+@media (max-width:860px){
+  nav.desk{display:none}
+  .menu-btn{display:block}
+  .service{grid-template-columns:1fr; gap:28px}
+  .service.flip .art{order:0}
+  .grid3{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .foot-top{flex-direction:column}
+}
+@media (max-width:520px){
+  .info-card dl{grid-template-columns:1fr; gap:6px 0}
+  .info-card dt{margin-top:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important; scroll-behavior:auto!important}
+  .reveal{opacity:1; transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="site-header">
+  <a href="#top" class="brand" aria-label="ソラスタジオ トップへ">
+    <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <circle cx="20" cy="22" r="9" fill="var(--gold)"/>
+      <path d="M4 30h32" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M8 24c4-8 20-8 24 0" stroke="var(--coral)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </svg>
+    <span class="name">ソラスタジオ</span>
+  </a>
+
+  <nav class="desk" aria-label="メインナビゲーション">
+    <a href="#service">できること<span class="en">SERVICE</span></a>
+    <a href="#strength">選ばれる理由<span class="en">STRENGTH</span></a>
+    <a href="#flow">お仕事の流れ<span class="en">FLOW</span></a>
+    <a href="#about">スタジオについて<span class="en">ABOUT</span></a>
+  </nav>
+
+  <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#service">できること<span class="en">SERVICE</span></a>
+  <a href="#strength">選ばれる理由<span class="en">STRENGTH</span></a>
+  <a href="#flow">お仕事の流れ<span class="en">FLOW</span></a>
+  <a href="#about">スタジオについて<span class="en">ABOUT</span></a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <svg class="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffe9c2"/>
+        <stop offset="45%" stop-color="#f4c983"/>
+        <stop offset="100%" stop-color="#f4c983" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <!-- 昇る陽 -->
+    <circle cx="1030" cy="720" r="300" fill="url(#sun)"/>
+    <circle cx="1030" cy="720" r="120" fill="#f8d79a" opacity=".85"/>
+    <!-- 上昇する軌跡（＝成長） -->
+    <path d="M-40 780 C 360 700 720 560 1100 300 1300 170 1440 120 1520 90"
+          stroke="#f0c37e" stroke-width="1.4" fill="none" opacity=".6"/>
+    <path d="M-40 840 C 400 780 760 640 1160 380 1340 270 1460 210 1560 170"
+          stroke="#e2856b" stroke-width="1.2" fill="none" opacity=".5"/>
+    <path d="M-40 720 C 320 620 640 480 980 250 1180 120 1360 60 1480 30"
+          stroke="#ffffff" stroke-width="1" fill="none" opacity=".25"/>
+    <!-- 遠くを飛ぶ鳥 -->
+    <g stroke="#fbf6ee" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7">
+      <path d="M300 250 l16 -12 16 12"/>
+      <path d="M340 268 l14 -10 14 10"/>
+      <path d="M250 300 l12 -9 12 9"/>
+    </g>
+  </svg>
+
+  <!-- 漂う光の粒 -->
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <div class="wrap jp">
+      <p class="eyebrow">Sora Studio — SNS &amp; Movie</p>
+      <h1>その事業を、<br>もっと<span class="accent nowrap">遠くの空</span>へ。</h1>
+      <p class="sub jp">SNS運用と動画編集で、<span class="nowrap">まだ出会えていないお客様</span>のもとへ。<br>ソラスタジオが、<span class="nowrap">「伝わって、売れる」</span>仕組みをつくります。</p>
+    </div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true">
+    <span>Scroll</span>
+    <span class="rail"></span>
+  </div>
+</section>
+
+<!-- ============ SERVICE ============ -->
+<section class="block" id="service">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Service</p>
+      <h2 class="section-title jp">できること</h2>
+      <p class="section-lead jp">日々の発信から、心に届く一本の動画まで。<span class="nowrap">ソラスタジオ</span>が担うのは、<span class="nowrap">あなたの魅力</span>を<span class="nowrap">お客様に届けきる</span>ことです。</p>
+    </div>
+
+    <!-- Service 01 : SNS -->
+    <div class="service reveal">
+      <div class="art">
+        <svg viewBox="0 0 400 300" role="img" aria-label="SNS運用のイメージ">
+          <rect width="400" height="300" fill="#20244a"/>
+          <rect x="6" y="6" width="388" height="288" fill="none" stroke="#3a3f73" stroke-width="1"/>
+          <!-- スマホ -->
+          <rect x="238" y="46" width="118" height="208" rx="18" fill="#2b2f5c" stroke="#4a4f85" stroke-width="1.5"/>
+          <rect x="252" y="70" width="90" height="160" rx="8" fill="#1a1d38"/>
+          <!-- 伸びる棒グラフ -->
+          <rect x="262" y="180" width="14" height="38" rx="3" fill="#6b5386"/>
+          <rect x="284" y="150" width="14" height="68" rx="3" fill="#e2856b"/>
+          <rect x="306" y="118" width="14" height="100" rx="3" fill="#f0c37e"/>
+          <path d="M262 172 L290 150 L316 110" stroke="#fbf6ee" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="316" cy="110" r="4" fill="#fbf6ee"/>
+          <!-- 浮かぶSNSグリフ -->
+          <g transform="translate(58,74)">
+            <circle r="30" fill="#e2856b"/>
+            <path d="M-13 -2c0 -8 13 -12 13 -3 0 -9 13 -5 13 3 0 8 -13 16 -13 16s-13 -8 -13 -16z" fill="#fbf6ee"/>
+          </g>
+          <g transform="translate(120,150)">
+            <circle r="26" fill="#6b5386"/>
+            <path d="M-12 -8h24a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-13l-9 8v-8h-2a4 4 0 0 1 -4 -4v-10a4 4 0 0 1 4 -4z" fill="#fbf6ee"/>
+          </g>
+          <g transform="translate(66,206)">
+            <circle r="24" fill="#f0c37e"/>
+            <path d="M0 -11 L11 3 H4 V11 H-4 V3 H-11 Z" fill="#20244a"/>
+          </g>
+        </svg>
+      </div>
+      <div class="jp">
+        <span class="svc-no">01 &nbsp;/ SNS</span>
+        <h3>SNS運用代行</h3>
+        <p class="jp">X・Instagram・<span class="nowrap">店舗様向け公式LINE</span>の運用を代行します。<span class="nowrap">投稿の企画から日々の発信</span>、反応の分析まで一貫してお任せいただき、<span class="nowrap">フォロワー数</span>ではなく<span class="nowrap">売上アップ</span>までを見据えて運用します。</p>
+        <div class="tags">
+          <span>X（旧Twitter）</span><span>Instagram</span><span>公式LINE</span><span>投稿企画・制作</span><span>分析・改善</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service 02 : Movie -->
+    <div class="service flip reveal">
+      <div class="art">
+        <svg viewBox="0 0 400 300" role="img" aria-label="動画編集のイメージ">
+          <rect width="400" height="300" fill="#20244a"/>
+          <rect x="6" y="6" width="388" height="288" fill="none" stroke="#3a3f73" stroke-width="1"/>
+          <!-- 動画フレーム -->
+          <rect x="60" y="52" width="280" height="150" rx="12" fill="#1a1d38" stroke="#4a4f85" stroke-width="1.5"/>
+          <defs>
+            <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6b5386"/>
+              <stop offset="1" stop-color="#e2856b"/>
+            </linearGradient>
+          </defs>
+          <rect x="72" y="64" width="256" height="126" rx="7" fill="url(#frame)" opacity=".55"/>
+          <!-- 再生ボタン -->
+          <circle cx="200" cy="127" r="30" fill="#fbf6ee"/>
+          <path d="M192 112 L216 127 L192 142 Z" fill="#20244a"/>
+          <!-- タイムライン -->
+          <rect x="60" y="228" width="280" height="6" rx="3" fill="#2b2f5c"/>
+          <rect x="60" y="228" width="150" height="6" rx="3" fill="#f0c37e"/>
+          <circle cx="210" cy="231" r="8" fill="#fbf6ee"/>
+          <!-- 波形 -->
+          <g fill="#e2856b">
+            <rect x="64" y="256" width="4" height="14" rx="2"/><rect x="74" y="250" width="4" height="26" rx="2"/>
+            <rect x="84" y="260" width="4" height="8" rx="2"/><rect x="94" y="246" width="4" height="34" rx="2"/>
+            <rect x="104" y="254" width="4" height="18" rx="2"/><rect x="114" y="242" width="4" height="42" rx="2"/>
+            <rect x="124" y="258" width="4" height="12" rx="2"/><rect x="134" y="250" width="4" height="26" rx="2"/>
+          </g>
+          <g fill="#6b5386">
+            <rect x="150" y="256" width="4" height="14" rx="2"/><rect x="160" y="248" width="4" height="30" rx="2"/>
+            <rect x="170" y="260" width="4" height="8" rx="2"/><rect x="180" y="252" width="4" height="22" rx="2"/>
+            <rect x="190" y="244" width="4" height="38" rx="2"/><rect x="200" y="258" width="4" height="12" rx="2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="jp">
+        <span class="svc-no">02 &nbsp;/ Movie</span>
+        <h3>動画編集</h3>
+        <p class="jp">YouTube・TikTokなど、<span class="nowrap">各プラットフォームの特性</span>に合わせた動画を制作します。<span class="nowrap">テンポ・字幕・音</span>まで丁寧に整え、<span class="nowrap">最後まで見たくなる一本</span>で、<span class="nowrap">あなたのファン</span>を増やします。</p>
+        <div class="tags">
+          <span>YouTube</span><span>TikTok</span><span>ショート動画</span><span>字幕・テロップ</span><span>サムネイル</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRENGTH ============ -->
+<div class="strength-wrap">
+  <section class="block" id="strength">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Strength</p>
+        <h2 class="section-title jp">選ばれる理由</h2>
+        <p class="section-lead jp">なんとなくの発信で終わらせない。<span class="nowrap">目的から逆算</span>して、<span class="nowrap">数字と手ざわり</span>の両方を大切にします。</p>
+      </div>
+
+      <div class="grid3">
+        <div class="card reveal">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M6 40h36" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M10 32l9-11 8 6 11-16" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M31 11h7v7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h4 class="jp">数字を見て、<br>改善しつづける</h4>
+          <p class="jp">投稿の反応をきちんと計測し、<span class="nowrap">伸びた理由・伸びなかった理由</span>を次に活かします。感覚頼みにしません。</p>
+        </div>
+        <div class="card reveal">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M24 6c-9 6-9 30 0 36M24 6c9 6 9 30 0 36M7 18h34M7 30h34" stroke="currentColor" stroke-width="2.2" fill="none"/>
+          </svg>
+          <h4 class="jp">媒体ごとに、<br>最適なかたちで</h4>
+          <p class="jp">Xの拡散力、Instagramの世界観、<span class="nowrap">LINEの接客</span>、TikTokのテンポ。<span class="nowrap">それぞれの得意</span>に合わせて設計します。</p>
+        </div>
+        <div class="card reveal">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M24 4l5 6 8-1-1 8 6 5-6 5 1 8-8-1-5 6-5-6-8 1 1-8-6-5 6-5-1-8 8 1z" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+            <path d="M18 24l4 4 8-9" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h4 class="jp">運用も編集も、<br>ひとつの窓口で</h4>
+          <p class="jp">SNSと動画を同じ担当が受け持つから、<span class="nowrap">発信の軸</span>がぶれません。<span class="nowrap">やりとりもシンプル</span>です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ FLOW ============ -->
+<section class="block" id="flow">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Flow</p>
+      <h2 class="section-title jp">お仕事の流れ</h2>
+      <p class="section-lead jp">はじめての方でも安心して進められるよう、<span class="nowrap">4つのステップ</span>で伴走します。</p>
+    </div>
+
+    <div class="flow-list">
+      <div class="flow-item reveal">
+        <div class="flow-no">01</div>
+        <div class="flow-body jp">
+          <h4>ヒアリング</h4>
+          <p class="jp">事業の強みや目標、<span class="nowrap">届けたいお客様像</span>をじっくりお伺いします。ここが発信の土台になります。</p>
+        </div>
+      </div>
+      <div class="flow-item reveal">
+        <div class="flow-no">02</div>
+        <div class="flow-body jp">
+          <h4>ご提案・お見積り</h4>
+          <p class="jp">目的から逆算した運用方針と、<span class="nowrap">動画の方向性</span>をご提案。内容とご予算をすり合わせます。</p>
+        </div>
+      </div>
+      <div class="flow-item reveal">
+        <div class="flow-no">03</div>
+        <div class="flow-body jp">
+          <h4>制作・運用開始</h4>
+          <p class="jp">投稿の企画・制作、動画編集を進めます。<span class="nowrap">日々の運用</span>は責任をもってお任せいただけます。</p>
+        </div>
+      </div>
+      <div class="flow-item reveal">
+        <div class="flow-no">04</div>
+        <div class="flow-body jp">
+          <h4>分析・改善</h4>
+          <p class="jp">数字をふりかえり、<span class="nowrap">次の一手</span>へ。<span class="nowrap">成果が積み上がる</span>まで、継続して磨きつづけます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<div class="about-wrap">
+  <svg class="about-sun" viewBox="0 0 400 400" aria-hidden="true">
+    <defs>
+      <radialGradient id="asun" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#f4c983" stop-opacity=".9"/>
+        <stop offset="100%" stop-color="#f4c983" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="200" cy="200" r="200" fill="url(#asun)"/>
+    <circle cx="200" cy="200" r="80" fill="#f0c37e" opacity=".7"/>
+  </svg>
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal jp">
+          <p class="eyebrow">About</p>
+          <h2 class="jp">「ソラ」に込めた、<br>広がっていく<span class="nowrap">可能性。</span></h2>
+          <p class="story jp">どこまでも広がる空のように、<span class="nowrap">あなたの事業の可能性</span>を広げたい。<span class="nowrap">その想い</span>を屋号に込めました。SNSと動画は、<span class="nowrap">まだ出会えていないお客様</span>へ届くための翼です。<span class="nowrap">小さな一歩</span>を、遠くまで運びます。</p>
+        </div>
+        <div class="info-card reveal">
+          <dl class="jp">
+            <dt>屋号</dt>
+            <dd>ソラスタジオ<span class="en">SORA STUDIO</span></dd>
+            <dt>事業内容</dt>
+            <dd>SNS運用代行 / 動画編集</dd>
+            <dt>代表者</dt>
+            <dd>杉森 友貴</dd>
+            <dt>所在地</dt>
+            <dd>〒187-0002<br>東京都小平市花小金井</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">
+          <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="22" r="9" fill="var(--gold)"/>
+            <path d="M4 30h32" stroke="#fbf6ee" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M8 24c4-8 20-8 24 0" stroke="var(--coral)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span class="name">ソラスタジオ</span>
+        </div>
+        <p class="foot-meta jp" style="margin-top:18px">
+          <strong>SNS運用代行 / 動画編集</strong><br>
+          代表者：杉森 友貴<br>
+          〒187-0002　東京都小平市花小金井
+        </p>
+      </div>
+      <nav class="foot-nav" aria-label="フッターナビゲーション">
+        <a href="#service">できること</a>
+        <a href="#strength">選ばれる理由</a>
+        <a href="#flow">お仕事の流れ</a>
+        <a href="#about">スタジオについて</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span id="year"></span> ソラスタジオ / SORA STUDIO</span>
+      <span>SNS &amp; Movie Creative Studio</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ヘッダーの背景切り替え */
+  var header = document.getElementById('site-header');
+  var onScroll = function(){
+    if(window.scrollY > 40){ header.classList.add('scrolled'); }
+    else{ header.classList.remove('scrolled'); }
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* モバイルメニュー */
+  var btn = document.getElementById('menuBtn');
+  var menu = document.getElementById('mobileMenu');
+  var toggle = function(open){
+    document.body.classList.toggle('nav-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  };
+  btn.addEventListener('click', function(){ toggle(!document.body.classList.contains('nav-open')); });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ toggle(false); }); });
+
+  /* スクロールで浮かび上がる演出 */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.16, rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ヒーローの光の粒 */
+  if(!reduce){
+    var host = document.getElementById('particles');
+    for(var i=0;i<14;i++){
+      var p = document.createElement('span');
+      p.className = 'particle';
+      var s = (Math.random()*3+1).toFixed(1);
+      p.style.width = p.style.height = s+'px';
+      p.style.top = (Math.random()*80+5)+'%';
+      p.style.opacity = (Math.random()*0.5+0.2).toFixed(2);
+      p.style.animationDuration = (Math.random()*24+22)+'s';
+      p.style.animationDelay = (-Math.random()*30)+'s';
+      host.appendChild(p);
+    }
+  }
+
+  /* 西暦の自動表示 */
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
